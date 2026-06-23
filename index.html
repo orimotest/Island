@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Island Portfolio</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./three.module.js",
+      "three/addons/loaders/GLTFLoader.js": "./GLTFLoader.js",
+      "three/addons/controls/OrbitControls.js": "./OrbitControls.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- 3D キャンバス -->
+  <canvas id="scene"></canvas>
+
+  <!-- ローディング -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="spinner"></div>
+      <p id="loader-text">Loading island…</p>
+    </div>
+  </div>
+
+  <!-- ヘッダー -->
+  <header id="topbar">
+    <div class="brand">🏝️ <span>YOUR&nbsp;NAME</span></div>
+    <nav id="nav"></nav>
+    <div class="tools">
+      <button id="tour-btn" class="tool">▶ Tour</button>
+      <button id="reset-btn" class="tool" title="全景に戻す">↻</button>
+      <button id="menu-btn" class="tool" aria-label="menu">☰</button>
+    </div>
+  </header>
+
+  <!-- イントロ -->
+  <section id="intro">
+    <div class="intro-card">
+      <h1>Welcome to my Island</h1>
+      <p>建物をクリックすると各セクションへ。ドラッグで島を一周できます。</p>
+      <button id="enter-btn">Explore ▶</button>
+    </div>
+  </section>
+
+  <!-- セクションパネル -->
+  <aside id="panel" class="hidden">
+    <button id="panel-close">✕</button>
+    <span id="panel-tag"></span>
+    <h2 id="panel-title"></h2>
+    <p id="panel-desc"></p>
+    <div id="panel-body"></div>
+    <div id="panel-nav">
+      <button id="prev-sec" title="前へ (←)">‹ Prev</button>
+      <span id="sec-count"></span>
+      <button id="next-sec" title="次へ (→)">Next ›</button>
+    </div>
+  </aside>
+
+  <!-- POI ラベル層 -->
+  <div id="labels"></div>
+
+  <!-- ヒント -->
+  <div id="hint">drag&nbsp;to&nbsp;orbit · scroll&nbsp;to&nbsp;zoom · click&nbsp;a&nbsp;building</div>
+
+  <!-- フッター -->
+  <footer id="credit">Low-poly island · built with Three.js</footer>
+
+  <script type="module" src="./main.js"></script>
+  <!-- 読み込みフォールバック(CDN/モデル失敗時の案内) -->
+  <script>
+    setTimeout(function () {
+      var l = document.getElementById('loader');
+      if (l && !l.classList.contains('gone')) {
+        document.getElementById('loader-text').innerHTML =
+          '読み込みに時間がかかっています…<br><small>HTTPで配信中か / ネット接続(three.js CDN)をご確認ください</small>';
+      }
+    }, 12000);
+  </script>
+</body>
+</html>
